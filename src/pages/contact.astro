@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Contact — ${SITE.name}`}
+  description="Reach Shayam Satish Shetty for software engineering internships, AI & full-stack roles, or project inquiries via email, GitHub, or LinkedIn."
+  canonicalPath="/contact/"
+>
+  <section class="page-head layout">
+    <div class="page-head__inner">
+      <p class="t-label section-eyebrow">05 · Contact</p>
+      <h1 class="t-h1">Direct Channels &amp; Inquiry Brief</h1>
+      <p class="t-body page-head__lead">
+        Based in Karnataka, India and open to global remote roles, internships, and technical
+        collaborations. Reach out directly by email or compose a structured brief below.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-label="Contact options and inquiry form">
+    <div class="contact-grid">
+      <div class="contact-channels">
+        <article class="channel-card">
+          <span class="t-label channel-card__label">Primary Email</span>
+          <a href={`mailto:${SITE.email}`} class="t-h3 channel-card__value u-link">
+            {SITE.email}
+          </a>
+          <div class="channel-card__actions">
+            <button
+              type="button"
+              class="btn btn--secondary"
+              data-copy-email={SITE.email}
+            >
+              <span data-copy-status>Copy Email</span>
+            </button>
+            <a href={`mailto:${SITE.email}`} class="btn btn--primary">
+              <span>Open Mail Client ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="channel-card">
+          <span class="t-label channel-card__label">Code &amp; Professional Profiles</span>
+          <ul class="channel-card__list">
+            <li>
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="u-link"
+              >
+                <span>GitHub — github.com/shayam1408 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="u-link"
+              >
+                <span>LinkedIn — Shayam Satish Shetty ↗</span>
+              </a>
+            </li>
+          </ul>
+          <p class="t-mono channel-card__meta">{SITE.location} · {SITE.coordinates}</p>
+        </article>
+      </div>
+
+      <form class="brief-form" data-contact-form novalidate>
+        <div class="brief-form__head">
+          <span class="t-mono brief-form__badge">STATIC MAILTO COMPOSER</span>
+          <h2 class="t-h2">Compose an Inquiry Brief</h2>
+          <p class="t-body-sm">
+            Validates locally and opens your configured email client pre-filled for{' '}
+            <code>{SITE.email}</code>—zero third-party tracking.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="contact-name" class="t-label field__label">Your Name</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            placeholder="e.g. Aditi Rao"
+            class="field__input"
+            aria-describedby="err-name"
+          />
+          <p id="err-name" class="field__error t-mono" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="contact-email" class="t-label field__label">Email Address</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            placeholder="name@company.com"
+            class="field__input"
+            aria-describedby="err-email"
+          />
+          <p id="err-email" class="field__error t-mono" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="contact-topic" class="t-label field__label">Inquiry Type</label>
+          <select id="contact-topic" name="topic" class="field__input">
+            <option value="Internship / Software Role">Internship / Software Engineering Role</option>
+            <option value="AI & Full-Stack Collaboration">AI &amp; Full-Stack Project Collaboration</option>
+            <option value="Hackathon / Technical Review">Hackathon / Architecture Discussion</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-message" class="t-label field__label">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="Share role details, timeline, or system context..."
+            class="field__input field__textarea"
+            aria-describedby="err-message"
+          ></textarea>
+          <p id="err-message" class="field__error t-mono" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" class="btn btn--primary brief-form__submit" data-magnetic>
+          <span>Prepare &amp; Open Email →</span>
+        </button>
+
+        <div class="brief-form__feedback t-body-sm" data-form-feedback role="status" hidden></div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: var(--space-xl);
+  }
+
+  .page-head__inner {
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .page-head__lead {
+    color: var(--ink-muted);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .channel-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .channel-card__label {
+    color: var(--accent-text);
+  }
+
+  .channel-card__value {
+    word-break: break-word;
+  }
+
+  .channel-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .channel-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .channel-card__meta {
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .brief-form {
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .brief-form__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brief-form__badge {
+    font-size: 0.75rem;
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field__label {
+    color: var(--ink);
+  }
+
+  .field__input {
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .field__input:focus {
+    background: var(--bg-elev);
+    border-color: var(--focus);
+  }
+
+  .field__input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .field__textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .field__error {
+    color: var(--danger);
+    font-size: 0.78rem;
+  }
+
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .brief-form__submit {
+    align-self: flex-start;
+  }
+
+  .brief-form__feedback {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-s);
+    background: var(--bg-inset);
+    border-left: 3px solid var(--ok);
+    color: var(--ink);
+  }
+
+  .brief-form__feedback[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+</style>

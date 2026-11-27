@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContractBench from '../components/ContractBench.astro';
+import ProjectBlueprintSvg from '../components/ProjectBlueprintSvg.astro';
+import { PROJECTS, SITE } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Featured Projects — ${SITE.name}`}
+  description="Architecture case studies and live deployments by Shayam Satish Shetty: DOSHE Focus OS, Snake-3d-app (Three.js + 120ms AI Coach), and Navami Veg Restaurant."
+  canonicalPath="/projects/"
+>
+  <section class="page-head layout">
+    <div class="page-head__inner">
+      <p class="t-label section-eyebrow">01 · Featured Projects</p>
+      <h1 class="t-h1">Production Systems &amp; Architecture Dossiers</h1>
+      <p class="t-body page-head__lead">
+        Three live web builds spanning Node.js + SQLite systems with bounded AI contracts and static
+        Cloudflare edge commerce—click any diagram node below to inspect its engineering trade-offs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-label="Case studies">
+    <div class="lens-bar" role="group" aria-label="Audience lens filter">
+      <span class="t-label lens-bar__label">Audience Lens</span>
+      <div class="lens-bar__pills">
+        <button type="button" class="filter-pill is-active t-mono" data-audience-filter="all" aria-pressed="true">
+          All Work (03)
+        </button>
+        <button type="button" class="filter-pill t-mono" data-audience-filter="systems" aria-pressed="false">
+          AI &amp; Systems (02)
+        </button>
+        <button type="button" class="filter-pill t-mono" data-audience-filter="commercial" aria-pressed="false">
+          Commercial Web (01)
+        </button>
+      </div>
+    </div>
+
+    <div class="case-list">
+      {PROJECTS.map((project) => (
+        <article class="case-study" id={project.slug} data-project-audience={project.audience}>
+          <div class="case-study__top">
+            <div class="case-study__meta">
+              <span class="t-mono case-study__index">{project.index}</span>
+              <span class="t-mono case-study__cat">{project.category}</span>
+            </div>
+            <div class="case-study__status-group">
+              <span
+                class="ping-badge"
+                data-ping-url={project.liveUrl}
+                data-ping-host={project.hostKind}
+                aria-live="polite"
+              >
+                <span class="ping-badge__dot" aria-hidden="true"></span>
+                <span data-ping-text>Checking…</span>
+              </span>
+              <span class="pill pill--accent">
+                <span class="pill__dot" aria-hidden="true"></span>
+                <span>{project.status}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="case-study__header-grid">
+            <div>
+              <h2 class="t-h1 case-study__title">{project.title}</h2>
+              <p class="t-h3 case-study__subtitle">{project.subtitle}</p>
+            </div>
+            <div class="case-study__actions">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                data-magnetic
+              >
+                <span>Open Live Demo ↗</span>
+              </a>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--secondary"
+                >
+                  <span>GitHub Source ↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="case-study__diagram">
+            <ProjectBlueprintSvg system={project.slug} interactive={true} nodes={project.nodes} />
+          </div>
+
+          <div class="case-study__body-grid">
+            <div class="case-study__prose">
+              <h3 class="t-label case-study__subhead">System Overview</h3>
+              <p class="t-body">{project.summary}</p>
+
+              <h3 class="t-label case-study__subhead">Architectural Thesis</h3>
+              <p class="t-body">{project.architectureThesis}</p>
+
+              <h3 class="t-label case-study__subhead">Tech Stack</h3>
+              <ul class="case-study__tags">
+                {project.stack.map((tech) => (
+                  <li class="t-mono case-study__tag">{tech}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="case-study__specs">
+              <div class="spec-box">
+                <h3 class="t-label spec-box__head">Runtime Modules</h3>
+                <ul class="spec-box__list">
+                  {project.modules.map((mod) => (
+                    <li class="spec-box__item">
+                      <span class="spec-box__name">{mod.name}</span>
+                      <span class="t-body-sm">{mod.role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="spec-box">
+                <h3 class="t-label spec-box__head">Behavioral Guarantees</h3>
+                <ul class="spec-box__list">
+                  {project.guarantees.map((g) => (
+                    <li class="spec-box__item">
+                      <span class="t-mono spec-box__name">{g.label}</span>
+                      <span class="t-body-sm">{g.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-labelledby="bench-ref-heading">
+    <div class="bench-ref">
+      <div class="bench-ref__copy" data-reveal>
+        <p class="t-label section-eyebrow">Interactive Contract Simulator</p>
+        <h2 id="bench-ref-heading" class="t-h2">Test both backend state machines live.</h2>
+        <p class="t-body">
+          Switch between <strong>Snake-3d-app</strong> (120ms AI circuit-breaker vs. local heuristic fallback)
+          and <strong>DOSHE</strong> (Focus Gate lock vs. Active Urge Shield interception) to inspect the
+          exact contract transitions.
+        </p>
+      </div>
+      <ContractBench />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: var(--space-xl);
+  }
+
+  .page-head__inner {
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .page-head__lead {
+    color: var(--ink-muted);
+  }
+
+  .lens-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xl);
+  }
+
+  .lens-bar__label {
+    color: var(--ink-muted);
+  }
+
+  .lens-bar__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 0.8rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--ink);
+    background: var(--bg-inset);
+  }
+
+  .filter-pill.is-active {
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-dark);
+  }
+
+  [data-theme='graphite'] .filter-pill.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .case-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .case-study {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: clamp(1.25rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  .case-study[hidden] {
+    display: none;
+  }
+
+  .case-study__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-study__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .case-study__status-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .case-study__index {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .case-study__cat {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  .case-study__header-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    justify-content: space-between;
+  }
+
+  .case-study__subtitle {
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-top: 0.35rem;
+  }
+
+  .case-study__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .case-study__body-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .case-study__prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .case-study__subhead {
+    color: var(--ink-muted);
+    margin-top: var(--space-xs);
+  }
+
+  .case-study__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .case-study__tag {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-s);
+    background: var(--bg-inset);
+    border: 1px solid var(--line);
+  }
+
+  .case-study__specs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .spec-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .spec-box__head {
+    color: var(--accent-text);
+  }
+
+  .spec-box__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .spec-box__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--line);
+  }
+
+  .spec-box__item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .spec-box__name {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .bench-ref {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .bench-ref > * {
+    min-width: 0;
+  }
+
+  .bench-ref__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  @media (min-width: 960px) {
+    .case-study__header-grid {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .case-study__body-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .bench-ref {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+/* ==========================================================================
+   DESIGN TOKENS — Shayam Satish Shetty Portfolio
+   Editorial · Architectural · Tactile (Authored in OKLCH)
+   Themes: Paper (Default Light) & Graphite (Tuned Dark Mode)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surface & Ink Roles — Paper Mode (Warm Drafting Paper + Graphite Ink) */
+  --bg:               oklch(96.5% 0.008 85);
+  --bg-elev:          oklch(98.8% 0.005 85);
+  --bg-inset:         oklch(92.8% 0.011 85);
+  --bg-dark:          oklch(17.5% 0.012 255);
+  --bg-dark-elev:     oklch(22.5% 0.014 255);
+
+  --ink:              oklch(18.5% 0.014 255);
+  --ink-muted:        oklch(42% 0.015 255);
+  --ink-on-dark:      oklch(95.5% 0.008 85);
+  --ink-muted-dark:   oklch(74% 0.010 85);
+
+  --line:             oklch(83.5% 0.010 85);
+  --line-strong:      oklch(34% 0.014 255);
+  --line-dark:        oklch(33% 0.014 255);
+
+  /* Single Signal Accent (Drafting Vermilion — Active Contract & Execution) */
+  --accent:           oklch(52% 0.205 28);
+  --accent-hover:     oklch(45% 0.205 28);
+  --accent-text:      oklch(47% 0.205 28);
+  --accent-on-dark:   oklch(71% 0.185 30);
+  --accent-ink:       oklch(98.5% 0.004 85);
+
+  /* Status & Focus */
+  --ok:               oklch(46% 0.140 155);
+  --ok-on-dark:       oklch(76% 0.145 155);
+  --warn:             oklch(54% 0.155 72);
+  --warn-on-dark:     oklch(79% 0.155 75);
+  --focus:            oklch(46% 0.210 255);
+  --focus-on-dark:    oklch(76% 0.175 245);
+  --danger:           oklch(50% 0.200 25);
+
+  /* Typography Families (Self-hosted Variable Fonts) */
+  --font-display:     'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans:        'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:        'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (1.25 Modular Ratio · 360px -> 1440px) */
+  --step--1:          clamp(0.78rem, 0.75rem + 0.14vw, 0.875rem);
+  --step-0:           clamp(1.00rem, 0.96rem + 0.20vw, 1.125rem);
+  --step-1:           clamp(1.25rem, 1.16rem + 0.42vw, 1.50rem);
+  --step-2:           clamp(1.56rem, 1.38rem + 0.80vw, 2.00rem);
+  --step-3:           clamp(1.95rem, 1.65rem + 1.32vw, 2.75rem);
+  --step-4:           clamp(2.44rem, 1.96rem + 2.20vw, 3.85rem);
+  --display:          clamp(2.75rem, 1.85rem + 4.30vw, 5.85rem);
+
+  /* Spacing Rhythm (8px Base Multiples) */
+  --space-3xs:        0.25rem;
+  --space-2xs:        0.5rem;
+  --space-xs:         0.75rem;
+  --space-s:          1rem;
+  --space-m:          1.5rem;
+  --space-l:          2.5rem;
+  --space-xl:         4rem;
+  --space-2xl:        5.5rem;
+  --space-3xl:        clamp(4.5rem, 8vw, 9rem);
+
+  /* Layout Grid */
+  --gutter:           clamp(1rem, 0.6rem + 1.8vw, 2.75rem);
+  --page-max:         1380px;
+  --page:             min(100% - var(--gutter) * 2, var(--page-max));
+  --header-h:         4.5rem;
+
+  /* Two Consistent Radii Only */
+  --radius-s:         4px;
+  --radius-m:         8px;
+
+  /* Motion Language (Single Exponential Family) */
+  --dur-fast:         0.18s;
+  --dur-base:         0.42s;
+  --dur-slow:         0.85s;
+  --dur-scene:        1.20s;
+  --ease-out:         cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout:       cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-snap:        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Graphite Mode — Re-tuned Dark Surfaces (Stepped Lightness, Controlled Chroma) */
+[data-theme='graphite'] {
+  color-scheme: dark;
+
+  --bg:               oklch(15.5% 0.011 255);
+  --bg-elev:          oklch(20.0% 0.013 255);
+  --bg-inset:         oklch(12.5% 0.010 255);
+  --bg-dark:          oklch(11.5% 0.010 255);
+  --bg-dark-elev:     oklch(17.0% 0.012 255);
+
+  --ink:              oklch(94.5% 0.008 85);
+  --ink-muted:        oklch(73.0% 0.011 85);
+  --ink-on-dark:      oklch(95.5% 0.008 85);
+  --ink-muted-dark:   oklch(74.0% 0.010 85);
+
+  --line:             oklch(28.5% 0.012 255);
+  --line-strong:      oklch(45.0% 0.014 255);
+  --line-dark:        oklch(31.0% 0.013 255);
+
+  --accent:           oklch(54.0% 0.190 28);
+  --accent-hover:     oklch(48.0% 0.190 28);
+  --accent-text:      oklch(73.0% 0.175 30);
+  --accent-on-dark:   oklch(73.0% 0.175 30);
+  --accent-ink:       oklch(98.5% 0.004 85);
+
+  --ok:               oklch(76.0% 0.145 155);
+  --warn:             oklch(79.0% 0.155 75);
+  --focus:            oklch(76.0% 0.175 245);
+  --danger:           oklch(72.0% 0.185 25);
+}

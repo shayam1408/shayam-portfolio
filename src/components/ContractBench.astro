@@ -1,0 +1,371 @@
+---
+/* Signature Moment: The 120ms Contract Bench
+   Interactive state-machine & circuit-breaker simulator demonstrating Shayam's
+   core engineering thesis across Snake-3d-app & DOSHE. */
+---
+
+<section
+  class="bench"
+  data-contract-bench
+  data-outcome="ok"
+  data-surface="dark"
+  aria-label="Interactive 120ms Contract and Deterministic Fallback Workbench"
+>
+  <div class="bench__header">
+    <div class="bench__title-group">
+      <span class="bench__badge t-mono">LIVE CONTRACT BENCH · v1.2</span>
+      <p class="bench__endpoint t-mono" data-bench-endpoint>POST /api/v1/coach/round</p>
+    </div>
+
+    <div class="bench__telemetry">
+      <span class="bench__timer t-mono" data-bench-timer aria-live="polite">48.4 ms</span>
+      <span class="bench__status t-mono" data-bench-status aria-live="polite">AI_COACH_200</span>
+    </div>
+  </div>
+
+  <p class="bench__caption">
+    Live simulator of my production backends—toggle Fault &amp; press Dispatch to test timeout recovery.
+  </p>
+
+  <div class="bench__controls" role="group" aria-label="Contract simulator controls">
+    <div class="bench__seg-group" role="group" aria-label="Target system">
+      <button
+        type="button"
+        class="bench__tab is-active t-mono"
+        data-bench-system="snake"
+        aria-pressed="true"
+      >
+        Snake 120ms AI
+      </button>
+      <button
+        type="button"
+        class="bench__tab t-mono"
+        data-bench-system="doshe"
+        aria-pressed="false"
+      >
+        DOSHE Gate
+      </button>
+    </div>
+
+    <div class="bench__seg-group" role="group" aria-label="Network condition">
+      <button
+        type="button"
+        class="bench__tab is-active t-mono"
+        data-bench-condition="nominal"
+        aria-pressed="true"
+      >
+        Nominal (&le;120ms)
+      </button>
+      <button
+        type="button"
+        class="bench__tab t-mono"
+        data-bench-condition="spike"
+        aria-pressed="false"
+      >
+        Spike / Urge Fault
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn--primary bench__dispatch"
+      data-bench-dispatch
+    >
+      <span>Dispatch</span>
+    </button>
+  </div>
+
+  <div class="bench__stage" data-bench-stage>
+    <div class="bench__crosshair" data-bench-crosshair aria-hidden="true"></div>
+
+    <div class="bench__pipeline" aria-hidden="true">
+      <div class="bench__node">
+        <span class="t-mono bench__node-k">01 · INPUT</span>
+        <span class="bench__node-v">Schema Gate</span>
+      </div>
+
+      <div class="bench__bus">
+        <div class="bench__bus-track">
+          <div class="bench__pulse" data-bench-pulse data-state="ok"></div>
+        </div>
+        <span class="t-mono bench__budget-tag">120ms DEADLINE</span>
+      </div>
+
+      <div class="bench__node bench__node--out">
+        <span class="t-mono bench__node-k">02 · RESOLVE</span>
+        <span class="bench__node-v">Zero-Drop Output</span>
+      </div>
+    </div>
+
+    <p class="bench__branch t-mono" data-bench-branch>
+      Upstream LLM Coach resolved inside 120ms budget
+    </p>
+
+    <pre class="bench__json t-mono"><code data-bench-json>{`{
+  "schemaVersion": "1.2.0",
+  "budgetMs": 120,
+  "elapsedMs": 48.4,
+  "source": "ai-coach-gateway",
+  "fallbackEngaged": false,
+  "frameDrop": 0,
+  "coaching": "Avoid corner trap on axis Z+1; maintain 3-tile perimeter clearance."
+}`}</code></pre>
+  </div>
+</section>
+
+<style>
+  .bench {
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bench__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.15rem;
+    background: var(--bg-dark-elev);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .bench__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .bench__badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-on-dark);
+  }
+
+  .bench__endpoint {
+    font-size: 0.8rem;
+    color: var(--ink-muted-dark);
+  }
+
+  .bench__caption {
+    padding: 0.65rem 1.15rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--ink-muted-dark);
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .bench__telemetry {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .bench__timer {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-dark);
+    background: var(--bg-dark);
+  }
+
+  .bench__status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-s);
+    font-weight: 600;
+    background: color-mix(in oklch, var(--ok-on-dark) 16%, transparent);
+    color: var(--ok-on-dark);
+    border: 1px solid color-mix(in oklch, var(--ok-on-dark) 45%, transparent);
+  }
+
+  .bench[data-outcome='fallback'] .bench__status {
+    background: color-mix(in oklch, var(--warn-on-dark) 16%, transparent);
+    color: var(--warn-on-dark);
+    border-color: color-mix(in oklch, var(--warn-on-dark) 45%, transparent);
+  }
+
+  .bench__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--line-dark);
+    background: var(--bg-dark);
+  }
+
+  .bench__seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .bench__tab {
+    min-height: 44px;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-dark);
+    font-size: 0.76rem;
+    color: var(--ink-muted-dark);
+    background: transparent;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .bench__tab:hover {
+    color: var(--ink-on-dark);
+    border-color: var(--ink-muted-dark);
+  }
+
+  .bench__tab.is-active {
+    background: var(--bg-dark-elev);
+    color: var(--ink-on-dark);
+    border-color: var(--accent-on-dark);
+  }
+
+  .bench__dispatch {
+    margin-left: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (max-width: 479px) {
+    .bench__dispatch {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+
+  .bench__stage {
+    position: relative;
+    padding: 1.25rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+    min-width: 0;
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--line-dark) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--line-dark) 45%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .bench__crosshair {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--accent-on-dark);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .bench__pipeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .bench__node {
+    padding: 0.65rem 0.8rem;
+    background: var(--bg-dark-elev);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-s);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .bench__node-k {
+    font-size: 0.68rem;
+    color: var(--ink-muted-dark);
+  }
+
+  .bench__node-v {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .bench__bus {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .bench__bus-track {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background: var(--bg-dark-elev);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+  }
+
+  .bench__pulse {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 34%;
+    background: var(--ok-on-dark);
+    transform: translate3d(100%, 0, 0);
+  }
+
+  .bench__pulse[data-state='running'] {
+    background: var(--accent-on-dark);
+  }
+
+  .bench__pulse[data-state='fallback'] {
+    background: var(--warn-on-dark);
+  }
+
+  .bench__budget-tag {
+    font-size: 0.68rem;
+    color: var(--ink-muted-dark);
+    letter-spacing: 0.08em;
+  }
+
+  .bench__branch {
+    font-size: 0.78rem;
+    color: var(--ink-on-dark);
+    padding: 0.5rem 0.75rem;
+    border-left: 2px solid var(--accent-on-dark);
+    background: color-mix(in oklch, var(--bg-dark-elev) 82%, transparent);
+  }
+
+  .bench__json {
+    margin: 0;
+    padding: 0.9rem;
+    background: oklch(13.5% 0.01 255);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-s);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--ink-on-dark);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .bench__pipeline {
+      grid-template-columns: auto 1fr auto;
+      gap: 1rem;
+    }
+  }
+</style>

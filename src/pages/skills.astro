@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, SKILL_GROUPS } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`Technical Skills — ${SITE.name}`}
+  description="Core technical capabilities of Shayam Satish Shetty across Python, C/C++, JavaScript ES6+, Node.js, Express, SQLite, Docker, AI contracts, and Web Audio API."
+  canonicalPath="/skills/"
+>
+  <section class="page-head layout">
+    <div class="page-head__inner">
+      <p class="t-label section-eyebrow">02 · Technical Skills</p>
+      <h1 class="t-h1">Systems Stack &amp; Engineering Matrix</h1>
+      <p class="t-body page-head__lead">
+        Organized by architectural layer—from systems languages and Node.js/SQLite persistence to bounded AI
+        contracts, native Web Audio synthesis, and reproducible cloud delivery.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-label="Filterable technical skills matrix">
+    <div class="skills-controls" role="group" aria-label="Filter skill categories">
+      <button type="button" class="filter-pill is-active t-mono" data-skill-filter="all" aria-pressed="true">
+        All Layers (04)
+      </button>
+      {SKILL_GROUPS.map((group) => (
+        <button
+          type="button"
+          class="filter-pill t-mono"
+          data-skill-filter={group.index}
+          aria-pressed="false"
+        >
+          {group.index} · {group.domain.split(/[ ,]/)[0]}
+        </button>
+      ))}
+    </div>
+
+    <div class="skills-grid">
+      {SKILL_GROUPS.map((group) => (
+        <article class="skill-domain" data-skill-group={group.index}>
+          <header class="skill-domain__head">
+            <span class="t-mono skill-domain__index">{group.index}</span>
+            <h2 class="t-h2">{group.domain}</h2>
+            <p class="t-body-sm skill-domain__thesis">{group.thesis}</p>
+          </header>
+
+          <ul class="skill-domain__list">
+            {group.items.map((item) => (
+              <li class="skill-row">
+                <span class="skill-row__name">{item.name}</span>
+                <span class="t-body-sm skill-row__role">{item.role}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-labelledby="principles-list-heading">
+    <div class="craft-note" data-reveal>
+      <div>
+        <p class="t-label section-eyebrow">Applied Proof</p>
+        <h2 id="principles-list-heading" class="t-h2">See the stack running live.</h2>
+      </div>
+      <div class="craft-note__actions">
+        <a href="/projects/" class="btn btn--primary" data-magnetic>
+          <span>Inspect Projects →</span>
+        </a>
+        <a href="/experience/" class="btn btn--secondary">
+          <span>View Experience Log</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-skill-group]'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.skillFilter ?? 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      groups.forEach((g) => {
+        const match = target === 'all' || g.dataset.skillGroup === target;
+        g.hidden = !match;
+      });
+    });
+  });
+</script>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: var(--space-xl);
+  }
+
+  .page-head__inner {
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .page-head__lead {
+    color: var(--ink-muted);
+  }
+
+  .skills-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--space-xl);
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 0.8rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--ink);
+    background: var(--bg-inset);
+  }
+
+  .filter-pill.is-active {
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border-color: var(--bg-dark);
+  }
+
+  [data-theme='graphite'] .filter-pill.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .skill-domain {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .skill-domain[hidden] {
+    display: none;
+  }
+
+  .skill-domain__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-domain__index {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .skill-domain__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .skill-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .skill-row__name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .craft-note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    justify-content: space-between;
+  }
+
+  .craft-note__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 880px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .craft-note {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+</style>

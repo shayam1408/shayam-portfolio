@@ -1,0 +1,413 @@
+---
+import type { ArchitectureNode } from '../data/portfolio';
+
+interface Props {
+  system: 'doshe' | 'snake-3d-app' | 'navami-veg';
+  interactive?: boolean;
+  nodes?: ArchitectureNode[];
+}
+
+const { system, interactive = false, nodes = [] } = Astro.props;
+const defaultNode = nodes[0];
+---
+
+<div class="arch-diagram" data-arch-diagram={interactive ? system : undefined}>
+  {system === 'doshe' ? (
+    <svg
+      viewBox="0 0 640 320"
+      width="640"
+      height="320"
+      class="blueprint-svg"
+      role="img"
+      aria-label="Architectural flow diagram for DOSHE: Focus Gate validates intent into FocusTube and Top-3 priorities backed by SQLite and Web Audio API."
+    >
+      <rect width="640" height="320" rx="6" fill="#181A1F" />
+      <g stroke="#2B303B" stroke-width="1">
+        <line x1="0" y1="64" x2="640" y2="64" />
+        <line x1="0" y1="160" x2="640" y2="160" />
+        <line x1="0" y1="256" x2="640" y2="256" />
+        <line x1="160" y1="0" x2="160" y2="320" />
+        <line x1="320" y1="0" x2="320" y2="320" />
+        <line x1="480" y1="0" x2="480" y2="320" />
+      </g>
+
+      <path d="M168 160 H226 M394 160 H452 M310 92 V64 H452 M310 228 V256 H452" stroke="#D94E28" stroke-width="2" fill="none" />
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive, 'is-selected': interactive }]}
+        data-arch-node={interactive ? 'doshe-gate' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'true' : undefined}
+      >
+        <rect x="28" y="114" width="140" height="92" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="44" y="142" fill="#E36D4B" font-family="monospace" font-size="11">01 · GATE</text>
+        <text x="44" y="166" fill="#F5F3EE" font-family="sans-serif" font-size="15" font-weight="600">Focus Gate</text>
+        <text x="44" y="188" fill="#A9B0BE" font-family="monospace" font-size="11">Intent + Top-3</text>
+      </g>
+
+      <g class="svg-node">
+        <rect x="226" y="92" width="168" height="136" rx="4" fill="#232730" stroke="#D94E28" stroke-width="1.5" />
+        <text x="244" y="122" fill="#E36D4B" font-family="monospace" font-size="11">02 · CONTROL</text>
+        <text x="244" y="148" fill="#F5F3EE" font-family="sans-serif" font-size="15" font-weight="600">Express Engine</text>
+        <text x="244" y="172" fill="#A9B0BE" font-family="monospace" font-size="11">+ Active Urge Shield</text>
+        <text x="244" y="196" fill="#77D49A" font-family="monospace" font-size="11">STATE: LOCKED</text>
+      </g>
+
+      <g class="svg-node">
+        <rect x="452" y="28" width="160" height="72" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="468" y="54" fill="#A9B0BE" font-family="monospace" font-size="11">WORKSPACE</text>
+        <text x="468" y="78" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">FocusTube Player</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'doshe-sqlite' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="452" y="124" width="160" height="72" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="468" y="150" fill="#A9B0BE" font-family="monospace" font-size="11">PERSISTENCE</text>
+        <text x="468" y="174" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">SQLite Persistence</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'doshe-audio' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="452" y="220" width="160" height="72" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="468" y="246" fill="#A9B0BE" font-family="monospace" font-size="11">BROWSER AUDIO</text>
+        <text x="468" y="270" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">Web Audio Synth</text>
+      </g>
+    </svg>
+  ) : system === 'snake-3d-app' ? (
+    <svg
+      viewBox="0 0 640 320"
+      width="640"
+      height="320"
+      class="blueprint-svg"
+      role="img"
+      aria-label="Architectural flow diagram for Snake-3d-app: Three.js 3D engine communicates via Schema Gate with a 120ms AI Breaker, SQLite Persistence, and zero-latency local fallback."
+    >
+      <rect width="640" height="320" rx="6" fill="#181A1F" />
+      <g stroke="#2B303B" stroke-width="1">
+        <line x1="0" y1="64" x2="640" y2="64" />
+        <line x1="0" y1="160" x2="640" y2="160" />
+        <line x1="0" y1="256" x2="640" y2="256" />
+        <line x1="160" y1="0" x2="160" y2="320" />
+        <line x1="320" y1="0" x2="320" y2="320" />
+        <line x1="480" y1="0" x2="480" y2="320" />
+      </g>
+
+      <path d="M172 160 H224 M392 128 H448 M308 224 V256 H448" stroke="#77D49A" stroke-width="2" fill="none" />
+      <path d="M392 184 H448" stroke="#EAB354" stroke-width="2" stroke-dasharray="5 4" fill="none" />
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive, 'is-selected': interactive }]}
+        data-arch-node={interactive ? 'snake-schema' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'true' : undefined}
+      >
+        <rect x="28" y="106" width="144" height="108" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="44" y="136" fill="#E36D4B" font-family="monospace" font-size="11">01 · BOUNDARY</text>
+        <text x="44" y="162" fill="#F5F3EE" font-family="sans-serif" font-size="15" font-weight="600">Schema Gate</text>
+        <text x="44" y="186" fill="#A9B0BE" font-family="monospace" font-size="11">Three.js + JSON v1.2</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'snake-breaker' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="224" y="96" width="168" height="128" rx="4" fill="#232730" stroke="#D94E28" stroke-width="1.5" />
+        <text x="242" y="124" fill="#E36D4B" font-family="monospace" font-size="11">02 · CONTRACT</text>
+        <text x="242" y="150" fill="#F5F3EE" font-family="sans-serif" font-size="15" font-weight="600">120ms AI Breaker</text>
+        <text x="242" y="174" fill="#A9B0BE" font-family="monospace" font-size="11">AbortController Race</text>
+        <text x="242" y="198" fill="#77D49A" font-family="monospace" font-size="11">0 FRAME DROPS</text>
+      </g>
+
+      <g class="svg-node">
+        <rect x="448" y="42" width="164" height="84" rx="4" fill="#232730" stroke="#77D49A" stroke-width="1.5" />
+        <text x="464" y="68" fill="#77D49A" font-family="monospace" font-size="11">PATH A &le; 120ms</text>
+        <text x="464" y="94" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">AI Round Coach</text>
+        <text x="464" y="114" fill="#A9B0BE" font-family="monospace" font-size="11">Prompt Telemetry</text>
+      </g>
+
+      <g class="svg-node">
+        <rect x="448" y="140" width="164" height="72" rx="4" fill="#232730" stroke="#EAB354" stroke-width="1.5" />
+        <text x="464" y="166" fill="#EAB354" font-family="monospace" font-size="11">PATH B &gt; 120ms</text>
+        <text x="464" y="192" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">0.4ms Local Fallback</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'snake-sqlite' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="448" y="226" width="164" height="68" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="464" y="252" fill="#A9B0BE" font-family="monospace" font-size="11">TELEMETRY DB</text>
+        <text x="464" y="276" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">SQLite Persistence</text>
+      </g>
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 640 320"
+      width="640"
+      height="320"
+      class="blueprint-svg"
+      role="img"
+      aria-label="Architectural flow diagram for Navami Veg Restaurant: Static Astro edge catalog applies deterministic 4:00 PM IST Thali Cutoff rules into a zero-commission Thermal KOT and Razorpay demo checkout."
+    >
+      <rect width="640" height="320" rx="6" fill="#181A1F" />
+      <g stroke="#2B303B" stroke-width="1">
+        <line x1="0" y1="64" x2="640" y2="64" />
+        <line x1="0" y1="160" x2="640" y2="160" />
+        <line x1="0" y1="256" x2="640" y2="256" />
+        <line x1="160" y1="0" x2="160" y2="320" />
+        <line x1="320" y1="0" x2="320" y2="320" />
+        <line x1="480" y1="0" x2="480" y2="320" />
+      </g>
+
+      <path d="M172 160 H224 M396 124 H448 M396 208 H448" stroke="#D94E28" stroke-width="2" fill="none" />
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'navami-edge' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="28" y="106" width="144" height="108" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="44" y="136" fill="#E36D4B" font-family="monospace" font-size="11">01 · STATIC</text>
+        <text x="44" y="162" fill="#F5F3EE" font-family="sans-serif" font-size="15" font-weight="600">Astro Edge Menu</text>
+        <text x="44" y="186" fill="#A9B0BE" font-family="monospace" font-size="11">Cloudflare Pages</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive, 'is-selected': interactive }]}
+        data-arch-node={interactive ? 'navami-thali' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'true' : undefined}
+      >
+        <rect x="224" y="96" width="172" height="128" rx="4" fill="#232730" stroke="#D94E28" stroke-width="1.5" />
+        <text x="242" y="124" fill="#E36D4B" font-family="monospace" font-size="11">02 · RULE GATE</text>
+        <text x="242" y="150" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">4:00 PM IST</text>
+        <text x="242" y="172" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">Thali Cutoff</text>
+        <text x="242" y="198" fill="#77D49A" font-family="monospace" font-size="11">Asia/Kolkata Guard</text>
+      </g>
+
+      <g
+        class:list={['svg-node', { 'is-interactive': interactive }]}
+        data-arch-node={interactive ? 'navami-kot' : undefined}
+        role={interactive ? 'button' : undefined}
+        tabindex={interactive ? 0 : undefined}
+        aria-pressed={interactive ? 'false' : undefined}
+      >
+        <rect x="448" y="64" width="164" height="104" rx="4" fill="#232730" stroke="#77D49A" stroke-width="1.5" />
+        <text x="464" y="92" fill="#77D49A" font-family="monospace" font-size="11">03 · CHECKOUT</text>
+        <text x="464" y="118" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">Thermal KOT +</text>
+        <text x="464" y="138" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">Razorpay Demo</text>
+      </g>
+
+      <g class="svg-node">
+        <rect x="448" y="184" width="164" height="76" rx="4" fill="#232730" stroke="#4D5466" stroke-width="1.5" />
+        <text x="464" y="212" fill="#A9B0BE" font-family="monospace" font-size="11">HOSPITALITY</text>
+        <text x="464" y="236" fill="#F5F3EE" font-family="sans-serif" font-size="14" font-weight="600">AC Banquet Hall</text>
+      </g>
+    </svg>
+  )}
+
+  {interactive && defaultNode && (
+    <div class="arch-inspector" data-arch-inspector>
+      <div class="arch-inspector__head">
+        <span class="t-mono arch-inspector__hint">
+          Interactive Architecture Inspector — select a highlighted node above or below
+        </span>
+        <div class="arch-inspector__pills" role="group" aria-label={`Inspect ${system} architecture nodes`}>
+          {nodes.map((node, i) => (
+            <button
+              type="button"
+              class:list={['arch-pill t-mono', { 'is-active': i === 0 }]}
+              data-arch-btn={node.id}
+              data-node-label={node.label}
+              data-node-system={node.system}
+              data-node-constraint={node.constraint}
+              data-node-choice={node.choice}
+              data-node-tradeoff={node.tradeoff}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {node.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="arch-readout" aria-live="polite">
+        <div class="arch-readout__title-row">
+          <span class="t-mono arch-readout__badge" data-readout-label>{defaultNode.label}</span>
+          <span class="t-mono arch-readout__sys" data-readout-system>{defaultNode.system}</span>
+        </div>
+        <dl class="arch-readout__grid">
+          <div class="arch-readout__cell">
+            <dt class="t-label">Constraint</dt>
+            <dd class="t-body-sm" data-readout-constraint>{defaultNode.constraint}</dd>
+          </div>
+          <div class="arch-readout__cell">
+            <dt class="t-label">Architecture Choice</dt>
+            <dd class="t-body-sm" data-readout-choice>{defaultNode.choice}</dd>
+          </div>
+          <div class="arch-readout__cell">
+            <dt class="t-label">Trade-off</dt>
+            <dd class="t-body-sm" data-readout-tradeoff>{defaultNode.tradeoff}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .arch-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .blueprint-svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-dark);
+  }
+
+  .svg-node.is-interactive {
+    cursor: pointer;
+  }
+
+  .svg-node.is-interactive rect {
+    transition: stroke var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+  }
+
+  .svg-node.is-interactive:hover rect,
+  .svg-node.is-interactive:focus-visible rect {
+    stroke: #f5f3ee;
+    fill: #2c313d;
+  }
+
+  .svg-node.is-interactive.is-selected rect {
+    stroke: #e36d4b;
+    stroke-width: 2.5;
+    fill: #2c313d;
+  }
+
+  .arch-inspector {
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    padding: var(--space-s);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .arch-inspector__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arch-inspector__hint {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .arch-inspector__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .arch-pill {
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 0.76rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .arch-pill:hover {
+    background: var(--bg-inset);
+  }
+
+  .arch-pill.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .arch-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .arch-readout__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .arch-readout__badge {
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  .arch-readout__sys {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .arch-readout__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+  }
+
+  .arch-readout__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .arch-readout__cell dt {
+    font-size: 0.72rem;
+    color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .arch-readout__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
+---
+
+<footer class="site-footer" data-surface="dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__cta">
+      <div class="site-footer__headline-col">
+        <p class="t-label site-footer__eyebrow">Available for Software &amp; AI Systems Roles</p>
+        <h2 class="t-h1 site-footer__title">
+          Resilient architectures,<br />
+          <span class="t-italic">shipped to production.</span>
+        </h2>
+      </div>
+
+      <div class="site-footer__actions">
+        <a href="/contact/" class="btn btn--primary" data-magnetic>
+          <span class="btn__label-wrap">
+            <span class="btn__label btn__label--base">Initiate Contact</span>
+            <span class="btn__label btn__label--clone" aria-hidden="true">Initiate Contact</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="btn btn--ghost-dark"
+          data-copy-email={SITE.email}
+        >
+          <span data-copy-status>Copy Email</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn--ghost-dark"
+          data-print-resume
+        >
+          <span>Save Resume PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <p class="t-label site-footer__col-head">Directory</p>
+        <ul class="site-footer__links">
+          {NAV_LINKS.map((item) => (
+            <li>
+              <a href={item.href} class="site-footer__link">
+                <span class="t-mono site-footer__code">{item.code}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <p class="t-label site-footer__col-head">Live Deployments</p>
+        <ul class="site-footer__links">
+          {PROJECTS.map((proj) => (
+            <li>
+              <a
+                href={proj.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-footer__link"
+              >
+                <span>{proj.title} Live</span>
+                <span class="t-mono" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/projects/" class="site-footer__link">
+              <span>Architecture Case Studies</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <p class="t-label site-footer__col-head">Direct Channels</p>
+        <ul class="site-footer__links">
+          <li>
+            <a href={`mailto:${SITE.email}`} class="site-footer__link">
+              <span>{SITE.email}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__link"
+            >
+              <span>GitHub (@{SITE.githubHandle})</span>
+              <span class="t-mono" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__link"
+            >
+              <span>LinkedIn Profile</span>
+              <span class="t-mono" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom t-mono">
+      <p>&copy; 2026 {SITE.name} · {SITE.institution}</p>
+      <p>{SITE.location} · Pure Static Cloudflare Build</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border-top: 1px solid var(--line-dark);
+    padding-top: var(--space-2xl);
+    padding-bottom: max(var(--space-l), env(safe-area-inset-bottom));
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .site-footer__cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .site-footer__eyebrow {
+    color: var(--accent-on-dark);
+    margin-bottom: var(--space-xs);
+  }
+
+  .site-footer__title {
+    max-width: 18ch;
+  }
+
+  .site-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .site-footer__col-head {
+    color: var(--ink-muted-dark);
+    margin-bottom: var(--space-s);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--ink-on-dark);
+    font-size: 0.95rem;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-footer__link:hover,
+  .site-footer__link:focus-visible {
+    color: var(--accent-on-dark);
+  }
+
+  .site-footer__code {
+    font-size: 0.78rem;
+    color: var(--ink-muted-dark);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.78rem;
+    color: var(--ink-muted-dark);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__cta {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .site-footer__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

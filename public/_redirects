@@ -1,0 +1,6 @@
+# Clean route aliases (Cloudflare Pages serves /404.html automatically on unmatched routes)
+/home        /            301
+/work        /projects    301
+/portfolio   /projects    301
+/stack       /skills      301
+/resume      /experience  301

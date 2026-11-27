@@ -1,0 +1,246 @@
+---
+import { ASK_TOPICS } from '../data/portfolio';
+---
+
+<button
+  type="button"
+  class="ask-fab print-hide"
+  data-ask-open
+  aria-haspopup="dialog"
+  aria-controls="ask-drawer"
+  aria-expanded="false"
+>
+  <span class="ask-fab__dot" aria-hidden="true"></span>
+  <span class="t-mono">Ask Shayam</span>
+</button>
+
+<aside
+  id="ask-drawer"
+  class="ask-drawer print-hide"
+  data-ask-drawer
+  role="dialog"
+  aria-modal="true"
+  aria-label="Ask About Shayam — Offline Q&A Drawer"
+  hidden
+>
+  <div class="ask-drawer__backdrop" data-ask-close></div>
+  <div class="ask-drawer__panel">
+    <header class="ask-drawer__head">
+      <div>
+        <p class="t-mono ask-drawer__badge">OFFLINE BRIEFING ENGINE · ZERO API</p>
+        <h2 class="t-h3">Ask About Shayam</h2>
+      </div>
+      <button
+        type="button"
+        class="btn btn--secondary ask-drawer__close"
+        data-ask-close
+        aria-label="Close Ask About Shayam drawer"
+      >
+        <span>Close</span>
+      </button>
+    </header>
+
+    <div class="ask-drawer__chips" role="group" aria-label="Curated questions">
+      {ASK_TOPICS.map((topic) => (
+        <button
+          type="button"
+          class="ask-chip t-mono"
+          data-ask-chip={topic.id}
+        >
+          {topic.chip}
+        </button>
+      ))}
+    </div>
+
+    <div class="ask-drawer__thread" data-ask-thread aria-live="polite">
+      <article class="ask-msg ask-msg--answer">
+        <p class="t-mono ask-msg__title">Ready for Recruiter &amp; Client Questions</p>
+        <p class="t-body-sm">
+          Tap a prompt above or type a keyword like <strong>120ms</strong>, <strong>DOSHE</strong>,
+          <strong>Navami Veg</strong>, <strong>Infotact</strong>, or <strong>SMVITM</strong>.
+        </p>
+      </article>
+    </div>
+
+    <form class="ask-drawer__form" data-ask-form>
+      <label for="ask-input" class="sr-only">Ask a question about Shayam's work</label>
+      <input
+        id="ask-input"
+        type="text"
+        class="ask-drawer__input"
+        placeholder="Ask about DOSHE, 120ms AI, Navami Veg, Infotact..."
+        autocomplete="off"
+        data-ask-input
+      />
+      <button type="submit" class="btn btn--primary ask-drawer__send">
+        <span>Ask</span>
+      </button>
+    </form>
+  </div>
+</aside>
+
+<script type="application/json" id="ask-topics-data" set:html={JSON.stringify(ASK_TOPICS)} />
+
+<style>
+  .ask-fab {
+    position: fixed;
+    right: var(--gutter);
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 55;
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius-s);
+    background: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--line-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    box-shadow: 0 6px 20px oklch(10% 0.01 255 / 0.18);
+    transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-snap);
+  }
+
+  .ask-fab:hover {
+    border-color: var(--accent-on-dark);
+    transform: translateY(-1px);
+  }
+
+  .ask-fab__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-on-dark);
+  }
+
+  .ask-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ask-drawer[hidden] {
+    display: none;
+  }
+
+  .ask-drawer__backdrop {
+    position: fixed;
+    inset: 0;
+    background: oklch(10% 0.01 255 / 0.65);
+    backdrop-filter: blur(3px);
+  }
+
+  .ask-drawer__panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 28rem);
+    height: 100svh;
+    background: var(--bg-elev);
+    color: var(--ink);
+    border-left: 1px solid var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .ask-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .ask-drawer__badge {
+    font-size: 0.7rem;
+    color: var(--accent-text);
+    margin-bottom: 0.15rem;
+  }
+
+  .ask-drawer__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .ask-chip {
+    min-height: 44px;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 0.74rem;
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .ask-chip:hover {
+    background: var(--bg-inset);
+    border-color: var(--accent-text);
+  }
+
+  .ask-drawer__thread {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  :global(.ask-msg) {
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  :global(.ask-msg--user) {
+    background: var(--bg-inset);
+    border-color: var(--line-strong);
+    align-self: flex-end;
+    max-width: 88%;
+  }
+
+  :global(.ask-msg__title) {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  :global(.ask-msg__link) {
+    align-self: flex-start;
+    font-size: 0.82rem;
+    color: var(--accent-text);
+  }
+
+  .ask-drawer__form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.85rem 1.15rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .ask-drawer__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+</style>

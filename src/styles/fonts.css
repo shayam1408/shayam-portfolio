@@ -1,0 +1,45 @@
+/* Self-hosted Latin Variable Fonts with Metric-Matched Fallbacks (0.00 CLS) */
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin.woff2') format('woff2-variations');
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 24%;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-italic.woff2') format('woff2-variations');
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 24%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2-variations');
+  size-adjust: 100%;
+  ascent-override: 98%;
+  descent-override: 22%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2-variations');
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+}

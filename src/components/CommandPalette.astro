@@ -1,0 +1,248 @@
+---
+import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
+---
+
+<div
+  id="command-palette"
+  class="cmd-palette"
+  data-cmd-palette
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command Palette"
+  hidden
+>
+  <div class="cmd-palette__backdrop" data-cmd-close></div>
+  <div class="cmd-palette__panel" role="document">
+    <div class="cmd-palette__search-row">
+      <span class="t-mono cmd-palette__prompt" aria-hidden="true">&gt;_</span>
+      <label for="cmd-input" class="sr-only">Search commands, routes, and projects</label>
+      <input
+        id="cmd-input"
+        type="text"
+        class="cmd-palette__input"
+        placeholder="Jump to page, launch project, copy contact, or toggle theme..."
+        autocomplete="off"
+        data-cmd-input
+      />
+      <button
+        type="button"
+        class="cmd-palette__esc t-mono"
+        data-cmd-close
+        aria-label="Close command palette"
+      >
+        ESC
+      </button>
+    </div>
+
+    <ul class="cmd-palette__list" role="listbox" aria-label="Available commands" data-cmd-list>
+      <li class="cmd-palette__group-label t-label" role="presentation">Pages</li>
+      {NAV_LINKS.map((item) => (
+        <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords={`page route ${item.label} ${item.href}`}>
+          <button type="button" class="cmd-palette__action" data-cmd-nav={item.href}>
+            <span class="t-mono cmd-palette__code">{item.code}</span>
+            <span class="cmd-palette__label">Go to {item.label}</span>
+            <span class="t-mono cmd-palette__hint">{item.href}</span>
+          </button>
+        </li>
+      ))}
+
+      <li class="cmd-palette__group-label t-label" role="presentation">Live Deployments</li>
+      {PROJECTS.map((proj) => (
+        <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords={`project live demo launch ${proj.title} ${proj.subtitle}`}>
+          <button type="button" class="cmd-palette__action" data-cmd-url={proj.liveUrl}>
+            <span class="t-mono cmd-palette__code">{proj.index}</span>
+            <span class="cmd-palette__label">Launch {proj.title}</span>
+            <span class="t-mono cmd-palette__hint">External ↗</span>
+          </button>
+        </li>
+      ))}
+
+      <li class="cmd-palette__group-label t-label" role="presentation">Contact &amp; Copy</li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="copy email mail gmail shayam">
+        <button type="button" class="cmd-palette__action" data-cmd-copy={SITE.email}>
+          <span class="t-mono cmd-palette__code">CPY</span>
+          <span class="cmd-palette__label">Copy Email ({SITE.email})</span>
+          <span class="t-mono cmd-palette__hint" data-cmd-copy-hint>Clipboard</span>
+        </button>
+      </li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="copy github profile shayam1408 code">
+        <button type="button" class="cmd-palette__action" data-cmd-copy={SITE.github}>
+          <span class="t-mono cmd-palette__code">CPY</span>
+          <span class="cmd-palette__label">Copy GitHub (shayam1408)</span>
+          <span class="t-mono cmd-palette__hint" data-cmd-copy-hint>Clipboard</span>
+        </button>
+      </li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="copy linkedin profile social">
+        <button type="button" class="cmd-palette__action" data-cmd-copy={SITE.linkedin}>
+          <span class="t-mono cmd-palette__code">CPY</span>
+          <span class="cmd-palette__label">Copy LinkedIn URL</span>
+          <span class="t-mono cmd-palette__hint" data-cmd-copy-hint>Clipboard</span>
+        </button>
+      </li>
+
+      <li class="cmd-palette__group-label t-label" role="presentation">Tools &amp; Preferences</li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="theme dark light paper graphite mode">
+        <button type="button" class="cmd-palette__action" data-cmd-fn="toggle-theme">
+          <span class="t-mono cmd-palette__code">THM</span>
+          <span class="cmd-palette__label">Switch Theme (Paper / Graphite)</span>
+          <span class="t-mono cmd-palette__hint">Toggle</span>
+        </button>
+      </li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="audio sound mute toggle web audio">
+        <button type="button" class="cmd-palette__action" data-cmd-fn="toggle-audio">
+          <span class="t-mono cmd-palette__code">SFX</span>
+          <span class="cmd-palette__label">Toggle Tactile Web Audio</span>
+          <span class="t-mono cmd-palette__hint">Toggle</span>
+        </button>
+      </li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="ask shayam drawer qa recruiter chat">
+        <button type="button" class="cmd-palette__action" data-cmd-fn="open-ask">
+          <span class="t-mono cmd-palette__code">ASK</span>
+          <span class="cmd-palette__label">Open Ask About Shayam Drawer</span>
+          <span class="t-mono cmd-palette__hint">Offline Q&amp;A</span>
+        </button>
+      </li>
+      <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords="resume pdf print save cv export">
+        <button type="button" class="cmd-palette__action" data-cmd-fn="print-resume">
+          <span class="t-mono cmd-palette__code">PDF</span>
+          <span class="cmd-palette__label">Save Resume PDF</span>
+          <span class="t-mono cmd-palette__hint">Print Dialog</span>
+        </button>
+      </li>
+    </ul>
+
+    <p class="cmd-palette__empty t-mono" data-cmd-empty hidden>
+      No matching command. Try "projects", "email", "theme", or "resume".
+    </p>
+  </div>
+</div>
+
+<style>
+  .cmd-palette {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: grid;
+    place-items: start center;
+    padding: clamp(2.5rem, 10vh, 6rem) var(--gutter) var(--gutter);
+  }
+
+  .cmd-palette[hidden] {
+    display: none;
+  }
+
+  .cmd-palette__backdrop {
+    position: fixed;
+    inset: 0;
+    background: oklch(10% 0.01 255 / 0.68);
+    backdrop-filter: blur(4px);
+  }
+
+  .cmd-palette__panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 40rem);
+    max-height: 75svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+  }
+
+  .cmd-palette__search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .cmd-palette__prompt {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .cmd-palette__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  .cmd-palette__input:focus {
+    outline: none;
+  }
+
+  .cmd-palette__esc {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+  }
+
+  .cmd-palette__list {
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .cmd-palette__group-label {
+    padding: 0.55rem 0.65rem 0.2rem;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .cmd-palette__action {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-s);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .cmd-palette__action:hover,
+  [data-cmd-item].is-focused .cmd-palette__action {
+    background: var(--bg-inset);
+  }
+
+  .cmd-palette__code {
+    font-size: 0.72rem;
+    color: var(--accent-text);
+    width: 3.6rem;
+    flex-shrink: 0;
+  }
+
+  .cmd-palette__label {
+    flex: 1;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .cmd-palette__hint {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .cmd-palette__empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+</style>

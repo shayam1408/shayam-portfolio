@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`404 — Route Not Found | ${SITE.name}`}
+  description="The requested route does not exist on Shayam Satish Shetty's portfolio."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section layout err-page">
+    <div class="err-card">
+      <div class="err-card__meta">
+        <span class="t-mono err-card__code">HTTP 404 · CONTRACT_MISS</span>
+        <span class="pill pill--accent">
+          <span class="pill__dot" aria-hidden="true"></span>
+          <span>Fallback Route</span>
+        </span>
+      </div>
+
+      <h1 class="t-display">Route not indexed.</h1>
+      <p class="t-body err-card__lead">
+        This path does not resolve to an active page in the static ledger. Return to the main index
+        or jump directly into the live system dossiers.
+      </p>
+
+      <div class="err-card__actions">
+        <a href="/" class="btn btn--primary" data-magnetic>
+          <span>Return to Index →</span>
+        </a>
+        <a href="/projects/" class="btn btn--secondary">
+          <span>Inspect Projects</span>
+        </a>
+        <a href="/contact/" class="btn btn--secondary">
+          <span>Contact</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .err-page {
+    min-height: 62svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .err-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    max-width: 46rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .err-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .err-card__code {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .err-card__lead {
+    color: var(--ink-muted);
+  }
+
+  .err-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: var(--space-xs);
+  }
+</style>

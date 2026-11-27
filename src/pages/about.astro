@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EDUCATION, EXPERIENCE, PROJECTS, SITE } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`About & Education — ${SITE.name}`}
+  description="Engineering background, B.E. AI & ML education at SMVITM (VTU), and printable resume summary for Shayam Satish Shetty."
+  canonicalPath="/about/"
+>
+  <section class="page-head layout">
+    <div class="page-head__inner">
+      <p class="t-label section-eyebrow">04 · About &amp; Education</p>
+      <h1 class="t-h1">Predictable systems built for real constraints.</h1>
+      <p class="t-body page-head__lead">
+        I am <strong>{SITE.name}</strong>, a final-year B.E. Artificial Intelligence &amp; Machine Learning
+        undergraduate at SMVITM (Visvesvaraya Technological University), Karnataka. I build full-stack
+        Node.js/SQLite systems and fast static edge products with clear contracts and zero bloat.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight section-rule layout" aria-labelledby="thesis-heading">
+    <div class="about-grid">
+      <div class="about-prose">
+        <h2 id="thesis-heading" class="t-h2">Engineering Approach</h2>
+        <p class="t-body">
+          External APIs and language models degrade when treated as synchronous truth. Whether gating a 3D
+          arcade AI coach behind a strict 120ms timeout or enforcing an intent-locked Focus Gate in DOSHE,
+          I design state machines first—validating JSON boundaries and providing instant local fallbacks so
+          user flows never stall.
+        </p>
+        <p class="t-body">
+          For commercial web delivery, I apply the same discipline at the edge: shipping pure static Astro
+          builds on Cloudflare Pages with zero runtime server dependencies, timezone-accurate business rules,
+          and sub-second mobile performance.
+        </p>
+
+        <div class="about-actions">
+          <button type="button" class="btn btn--primary" data-print-resume data-magnetic>
+            <span>Save Resume PDF</span>
+          </button>
+          <a href="/projects/" class="btn btn--secondary">
+            <span>Explore Live Projects →</span>
+          </a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <span>GitHub (@{SITE.githubHandle}) ↗</span>
+          </a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <span>LinkedIn ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="edu-ledger">
+        <div class="edu-ledger__head">
+          <span class="t-mono edu-ledger__tag">ACADEMIC LEDGER</span>
+          <span class="pill">
+            <span class="pill__dot" aria-hidden="true"></span>
+            <span>{EDUCATION.status}</span>
+          </span>
+        </div>
+
+        <h2 class="t-h3">{EDUCATION.degree}</h2>
+        <p class="edu-ledger__inst">{EDUCATION.institution}</p>
+        <p class="t-mono edu-ledger__meta">{EDUCATION.university} · {EDUCATION.location}</p>
+
+        <div class="edu-ledger__focus">
+          <p class="t-label">Coursework &amp; Applied Systems Focus</p>
+          <ul class="edu-ledger__list">
+            {EDUCATION.focus.map((item) => (
+              <li class="edu-ledger__item">
+                <span class="t-mono edu-ledger__mark" aria-hidden="true">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <dl class="edu-ledger__facts">
+          <div>
+            <dt class="t-label">Base</dt>
+            <dd class="t-mono">{SITE.location}</dd>
+          </div>
+          <div>
+            <dt class="t-label">Coordinates</dt>
+            <dd class="t-mono">{SITE.coordinates}</dd>
+          </div>
+          <div>
+            <dt class="t-label">Direct Mail</dt>
+            <dd class="t-mono">
+              <a href={`mailto:${SITE.email}`} class="u-link">{SITE.email}</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Clean Print-Ready Summary Block (Visible cleanly on screen and structured for Save Resume PDF) -->
+  <section class="section section--tight section-rule layout" aria-labelledby="resume-summary-heading">
+    <div class="resume-sheet">
+      <div class="resume-sheet__head">
+        <p class="t-label section-eyebrow">Quick Resume Snapshot</p>
+        <h2 id="resume-summary-heading" class="t-h2">Selected Shipped Systems &amp; Roles</h2>
+      </div>
+      <div class="resume-sheet__cols">
+        <div>
+          <h3 class="t-label resume-sheet__sub">Experience</h3>
+          <ul class="resume-sheet__list">
+            {EXPERIENCE.map((exp) => (
+              <li>
+                <strong>{exp.role}</strong> — {exp.organization}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="t-label resume-sheet__sub">Live Deployments</h3>
+          <ul class="resume-sheet__list">
+            {PROJECTS.map((proj) => (
+              <li>
+                <strong>{proj.title}</strong> — {proj.subtitle}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: var(--space-xl);
+  }
+
+  .page-head__inner {
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .page-head__lead {
+    color: var(--ink-muted);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: var(--space-s);
+  }
+
+  .edu-ledger {
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .edu-ledger__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-ledger__tag {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .edu-ledger__inst {
+    font-weight: 600;
+  }
+
+  .edu-ledger__meta {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .edu-ledger__focus {
+    padding-block: var(--space-s);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .edu-ledger__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .edu-ledger__item {
+    display: flex;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+  }
+
+  .edu-ledger__mark {
+    color: var(--accent-text);
+    flex-shrink: 0;
+  }
+
+  .edu-ledger__facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+    padding-top: var(--space-2xs);
+  }
+
+  .edu-ledger__facts dt {
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+  }
+
+  .resume-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .resume-sheet__cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+
+  .resume-sheet__sub {
+    color: var(--accent-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .resume-sheet__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 960px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-2xl);
+    }
+
+    .resume-sheet__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
