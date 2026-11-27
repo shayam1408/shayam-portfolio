@@ -6,6 +6,7 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
   id="command-palette"
   class="cmd-palette"
   data-cmd-palette
+  data-lenis-prevent
   role="dialog"
   aria-modal="true"
   aria-label="Command Palette"
@@ -34,7 +35,7 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
       </button>
     </div>
 
-    <ul class="cmd-palette__list" role="listbox" aria-label="Available commands" data-cmd-list>
+    <ul class="cmd-palette__list" role="listbox" aria-label="Available commands" data-cmd-list data-lenis-prevent>
       <li class="cmd-palette__group-label t-label" role="presentation">Pages</li>
       {NAV_LINKS.map((item) => (
         <li role="option" aria-selected="false" data-cmd-item data-cmd-keywords={`page route ${item.label} ${item.href}`}>
@@ -142,7 +143,7 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
     position: relative;
     z-index: 1;
     width: min(100%, 40rem);
-    max-height: 75svh;
+    max-height: min(78vh, 540px);
     display: flex;
     flex-direction: column;
     background: var(--bg-elev);
@@ -192,9 +193,10 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
   }
 
   .cmd-palette__list {
-    flex: 1 1 auto;
+    flex: 1;
     min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     scroll-padding-block: 0.65rem;
     padding: 0.5rem;

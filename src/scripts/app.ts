@@ -40,7 +40,7 @@ function playEnableChime(): void {
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.14, now + n.start);
+      gain.gain.setValueAtTime(0.24, now + n.start);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -72,7 +72,7 @@ function playSound(kind: SoundKind): void {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(520, now);
       osc.frequency.exponentialRampToValueAtTime(740, now + 0.085);
-      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.setValueAtTime(0.24, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -87,7 +87,7 @@ function playSound(kind: SoundKind): void {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(780, now);
       osc.frequency.setValueAtTime(980, now + 0.045);
-      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.setValueAtTime(0.24, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -102,7 +102,7 @@ function playSound(kind: SoundKind): void {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(420, now);
       osc.frequency.exponentialRampToValueAtTime(680, now + 0.075);
-      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.setValueAtTime(0.24, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -119,7 +119,7 @@ function playSound(kind: SoundKind): void {
     osc.frequency.setValueAtTime(freq, now);
     osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + dur);
 
-    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.setValueAtTime(0.24, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
     osc.connect(gain);

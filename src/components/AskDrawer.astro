@@ -18,6 +18,7 @@ import { ASK_TOPICS } from '../data/portfolio';
   id="ask-drawer"
   class="ask-drawer print-hide"
   data-ask-drawer
+  data-lenis-prevent
   role="dialog"
   aria-modal="true"
   aria-label="Ask About Shayam — Offline Q&A Drawer"
@@ -52,7 +53,7 @@ import { ASK_TOPICS } from '../data/portfolio';
       ))}
     </div>
 
-    <div class="ask-drawer__thread" data-ask-thread aria-live="polite">
+    <div class="ask-drawer__thread" data-ask-thread data-lenis-prevent aria-live="polite">
       <article class="ask-msg ask-msg--answer">
         <p class="t-mono ask-msg__title">Ready for Recruiter &amp; Client Questions</p>
         <p class="t-body-sm">
@@ -188,7 +189,10 @@ import { ASK_TOPICS } from '../data/portfolio';
 
   .ask-drawer__thread {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     padding: 1rem 1.15rem;
     display: flex;
     flex-direction: column;
