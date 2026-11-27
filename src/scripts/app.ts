@@ -8,77 +8,130 @@ gsap.registerPlugin(ScrollTrigger);
 let audioEnabled = false;
 let audioCtx: AudioContext | null = null;
 
-function playSound(kind: SoundKind): void {
-  if (!audioEnabled) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+function getAudioCtx(): AudioContext | null {
   try {
     const Ctx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!Ctx) return;
+    if (!Ctx) return null;
     if (!audioCtx) audioCtx = new Ctx();
     if (audioCtx.state === 'suspended') {
       void audioCtx.resume();
     }
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
 
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+function playEnableChime(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+
+  const trigger = () => {
+    const now = ctx.currentTime;
+    const notes = [
+      { freq: 523.25, start: 0, dur: 0.085 },
+      { freq: 659.25, start: 0.075, dur: 0.11 },
+    ];
+    notes.forEach((n) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.freq, now + n.start);
+      gain.gain.setValueAtTime(0.14, now + n.start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.start);
+      osc.stop(now + n.start + n.dur + 0.005);
+    });
+  };
+
+  if (ctx.state === 'suspended') {
+    void ctx.resume().then(trigger).catch(() => {});
+  } else {
+    trigger();
+  }
+}
+
+function playSound(kind: SoundKind): void {
+  if (!audioEnabled) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+
+  const trigger = () => {
+    const now = ctx.currentTime;
 
     if (kind === 'theme') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(740, now + 0.06);
-      gain.gain.setValueAtTime(0.024, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+      osc.frequency.exponentialRampToValueAtTime(740, now + 0.085);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.075);
+      osc.stop(now + 0.1);
       return;
     }
 
     if (kind === 'copy') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(780, now);
-      osc.frequency.setValueAtTime(980, now + 0.032);
-      gain.gain.setValueAtTime(0.025, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      osc.frequency.setValueAtTime(980, now + 0.045);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.105);
       return;
     }
 
     if (kind === 'dispatch') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(680, now + 0.045);
-      gain.gain.setValueAtTime(0.025, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(680, now + 0.075);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.06);
+      osc.stop(now + 0.09);
       return;
     }
 
-    const freq = kind === 'click' ? 620 : kind === 'resolve' ? 880 : 340;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const freq = kind === 'click' ? 620 : kind === 'resolve' ? 880 : 320;
+    const dur = kind === 'click' ? 0.068 : kind === 'resolve' ? 0.095 : 0.11;
     osc.type = kind === 'fallback' ? 'triangle' : 'sine';
     osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.055);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + dur);
 
-    gain.gain.setValueAtTime(kind === 'fallback' ? 0.032 : 0.024, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.065);
-  } catch {
-    // AudioContext blocked or unavailable — degrade silently
+    osc.stop(now + dur + 0.005);
+  };
+
+  if (ctx.state === 'suspended') {
+    void ctx.resume().then(trigger).catch(() => {});
+  } else {
+    trigger();
   }
 }
 
@@ -109,7 +162,9 @@ function initAudioToggle(): () => void {
       // Ignore storage errors
     }
     updateUI();
-    if (audioEnabled) playSound('resolve');
+    if (audioEnabled) {
+      playEnableChime();
+    }
   };
 
   toggleBtn.addEventListener('click', toggle);
@@ -362,14 +417,43 @@ function initCopyEmail(): void {
   });
 }
 
+function triggerResumePrint(): void {
+  const normalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/about') {
+    window.print();
+  } else {
+    window.location.href = '/about/?print=1';
+  }
+}
+
 function initPrintButtons(): void {
   const btns = document.querySelectorAll<HTMLButtonElement>('[data-print-resume]');
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
       playSound('click');
-      window.print();
+      triggerResumePrint();
     });
   });
+
+  const params = new URLSearchParams(window.location.search);
+  const normalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/about' && params.get('print') === '1') {
+    const runPrint = () => {
+      window.requestAnimationFrame(() => {
+        window.print();
+        try {
+          window.history.replaceState({}, '', '/about/');
+        } catch {
+          // Ignore history errors
+        }
+      });
+    };
+    if (document.fonts && document.fonts.ready) {
+      void document.fonts.ready.then(runPrint);
+    } else {
+      window.setTimeout(runPrint, 150);
+    }
+  }
 }
 
 function initArchitectureDiagrams(): void {
@@ -566,7 +650,12 @@ function initAskDrawer(setMobileDrawer: (open: boolean) => void): () => void {
     const linkEl = document.createElement('a');
     linkEl.className = 'u-link ask-msg__link';
     linkEl.href = topic ? topic.link.href : '/projects/';
-    linkEl.textContent = `${topic ? topic.link.label : 'Inspect Featured Projects'} →`;
+    const linkLabel = document.createElement('span');
+    linkLabel.textContent = topic ? topic.link.label : 'Inspect Featured Projects';
+    const linkArrow = document.createElement('span');
+    linkArrow.setAttribute('aria-hidden', 'true');
+    linkArrow.textContent = '→';
+    linkEl.append(linkLabel, linkArrow);
 
     ansMsg.append(titleEl, bodyEl, linkEl);
     thread.appendChild(ansMsg);
@@ -649,6 +738,7 @@ function initCommandPalette(handlers: {
 
   if (!palette || !input) return;
 
+  const listEl = palette.querySelector<HTMLElement>('[data-cmd-list]');
   let activeIndex = 0;
   let lastTrigger: HTMLElement | null = null;
 
@@ -668,7 +758,11 @@ function initCommandPalette(handlers: {
     const target = visible[activeIndex];
     target.classList.add('is-focused');
     target.setAttribute('aria-selected', 'true');
-    target.scrollIntoView({ block: 'nearest' });
+    if (activeIndex === 0 && listEl) {
+      listEl.scrollTop = 0;
+    } else {
+      target.scrollIntoView({ block: 'nearest' });
+    }
   };
 
   const filterItems = (query: string) => {
@@ -748,7 +842,7 @@ function initCommandPalette(handlers: {
     if (btn.dataset.cmdFn === 'print-resume') {
       playSound('click');
       setOpen(false);
-      window.print();
+      triggerResumePrint();
     }
   };
 

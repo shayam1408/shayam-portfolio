@@ -195,6 +195,7 @@ export const PROJECTS: Project[] = [
     status: 'Cloudflare Pages Edge',
     hostKind: 'cloudflare',
     liveUrl: 'https://8942a90b.navami-veg-nerul.pages.dev',
+    repoUrl: 'https://github.com/shayam1408/navami-veg-nerul',
     summary:
       'A high-craft static commercial web platform for Navami Veg Restaurant in Nerul West, Navi Mumbai—built with Astro and TypeScript for zero-commission direct ordering, Thermal KOT & Razorpay demo checkout, IST time-gated thali rules, and AC banquet hall inquiries.',
     architectureThesis:

@@ -192,7 +192,11 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
   }
 
   .cmd-palette__list {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 0.65rem;
     padding: 0.5rem;
     display: flex;
     flex-direction: column;
@@ -220,6 +224,7 @@ import { NAV_LINKS, PROJECTS, SITE } from '../data/portfolio';
   .cmd-palette__action:hover,
   [data-cmd-item].is-focused .cmd-palette__action {
     background: var(--bg-inset);
+    box-shadow: inset 3px 0 0 var(--accent);
   }
 
   .cmd-palette__code {
