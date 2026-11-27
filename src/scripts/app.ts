@@ -7,46 +7,74 @@ gsap.registerPlugin(ScrollTrigger);
 
 let audioEnabled = false;
 let audioCtx: AudioContext | null = null;
+let masterGain: GainNode | null = null;
+let activeLenis: Lenis | null = null;
 
-function getAudioCtx(): AudioContext | null {
+function getAudioEngine(): { ctx: AudioContext; master: GainNode } | null {
   try {
     const Ctx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return null;
-    if (!audioCtx) audioCtx = new Ctx();
+    if (!audioCtx) {
+      audioCtx = new Ctx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+    } else if (!masterGain) {
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+    }
     if (audioCtx.state === 'suspended') {
       void audioCtx.resume();
     }
-    return audioCtx;
+    return { ctx: audioCtx, master: masterGain };
   } catch {
     return null;
   }
 }
 
+function scheduleTone(
+  ctx: AudioContext,
+  master: GainNode,
+  freqStart: number,
+  freqEnd: number,
+  startOffset: number,
+  releaseSec = 0.12
+): void {
+  const start = ctx.currentTime + startOffset;
+  const attackEnd = start + 0.008;
+  const end = attackEnd + releaseSec;
+
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freqStart, start);
+  if (freqEnd !== freqStart) {
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, end);
+  }
+
+  env.gain.setValueAtTime(0.0001, start);
+  env.gain.linearRampToValueAtTime(1.0, attackEnd);
+  env.gain.exponentialRampToValueAtTime(0.0001, end);
+
+  osc.connect(env);
+  env.connect(master);
+  osc.start(start);
+  osc.stop(end + 0.01);
+}
+
 function playEnableChime(): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, master } = engine;
 
   const trigger = () => {
-    const now = ctx.currentTime;
-    const notes = [
-      { freq: 523.25, start: 0, dur: 0.085 },
-      { freq: 659.25, start: 0.075, dur: 0.11 },
-    ];
-    notes.forEach((n) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(n.freq, now + n.start);
-      gain.gain.setValueAtTime(0.24, now + n.start);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + n.start);
-      osc.stop(now + n.start + n.dur + 0.005);
-    });
+    scheduleTone(ctx, master, 587.33, 587.33, 0, 0.132);
+    scheduleTone(ctx, master, 880, 880, 0.14, 0.132);
   };
 
   if (ctx.state === 'suspended') {
@@ -60,72 +88,38 @@ function playSound(kind: SoundKind): void {
   if (!audioEnabled) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const ctx = getAudioCtx();
-  if (!ctx) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, master } = engine;
 
   const trigger = () => {
-    const now = ctx.currentTime;
-
     if (kind === 'theme') {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(740, now + 0.085);
-      gain.gain.setValueAtTime(0.24, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.1);
+      scheduleTone(ctx, master, 520, 740, 0, 0.12);
       return;
     }
 
     if (kind === 'copy') {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(780, now);
-      osc.frequency.setValueAtTime(980, now + 0.045);
-      gain.gain.setValueAtTime(0.24, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.105);
+      scheduleTone(ctx, master, 660, 660, 0, 0.08);
+      scheduleTone(ctx, master, 987.77, 987.77, 0.06, 0.12);
       return;
     }
 
     if (kind === 'dispatch') {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(680, now + 0.075);
-      gain.gain.setValueAtTime(0.24, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.09);
+      scheduleTone(ctx, master, 440, 660, 0, 0.12);
       return;
     }
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const freq = kind === 'click' ? 620 : kind === 'resolve' ? 880 : 320;
-    const dur = kind === 'click' ? 0.068 : kind === 'resolve' ? 0.095 : 0.11;
-    osc.type = kind === 'fallback' ? 'triangle' : 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + dur);
+    if (kind === 'resolve') {
+      scheduleTone(ctx, master, 784, 987.77, 0, 0.12);
+      return;
+    }
 
-    gain.gain.setValueAtTime(0.24, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    if (kind === 'fallback') {
+      scheduleTone(ctx, master, 330, 220, 0, 0.12);
+      return;
+    }
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.005);
+    scheduleTone(ctx, master, 587.33, 440, 0, 0.12);
   };
 
   if (ctx.state === 'suspended') {
@@ -277,6 +271,7 @@ function initScrollAndReveals(): () => void {
     triggers.push(progTrigger);
   }
 
+  activeLenis = lenis;
   (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -285,6 +280,7 @@ function initScrollAndReveals(): () => void {
     triggers.forEach((t) => t.kill());
     gsap.ticker.remove(tick);
     lenis.destroy();
+    activeLenis = null;
   };
 }
 
@@ -295,11 +291,26 @@ function setPageInert(inert: boolean): void {
   if (footerEl) footerEl.inert = inert;
   document.body.style.overflow = inert ? 'hidden' : '';
 
-  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+  const lenis = activeLenis ?? (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) {
     if (inert) lenis.stop();
     else lenis.start();
   }
+}
+
+function bindModalWheelScroll(container: HTMLElement | null, scrollTarget: HTMLElement | null): void {
+  if (!container || !scrollTarget) return;
+  container.addEventListener(
+    'wheel',
+    (e: WheelEvent) => {
+      e.stopPropagation();
+      if (scrollTarget.scrollHeight > scrollTarget.clientHeight) {
+        scrollTarget.scrollTop += e.deltaY;
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 }
 
 function initMobileDrawer(): (open: boolean) => void {
@@ -615,6 +626,8 @@ function initAskDrawer(setMobileDrawer: (open: boolean) => void): () => void {
     drawer.hidden = !open;
     openBtns.forEach((b) => b.setAttribute('aria-expanded', String(open)));
     setPageInert(open);
+    if (open) activeLenis?.stop();
+    else activeLenis?.start();
 
     if (open) {
       lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
@@ -624,6 +637,8 @@ function initAskDrawer(setMobileDrawer: (open: boolean) => void): () => void {
       lastTrigger = null;
     }
   };
+
+  bindModalWheelScroll(drawer, thread);
 
   const appendExchange = (question: string, topic: AskTopic | null) => {
     const userMsg = document.createElement('article');
@@ -739,6 +754,7 @@ function initCommandPalette(handlers: {
   if (!palette || !input) return;
 
   const listEl = palette.querySelector<HTMLElement>('[data-cmd-list]');
+  bindModalWheelScroll(palette, listEl);
   let activeIndex = 0;
   let lastTrigger: HTMLElement | null = null;
 
@@ -782,6 +798,8 @@ function initCommandPalette(handlers: {
     if (open) handlers.setMobileDrawer(false);
     palette.hidden = !open;
     setPageInert(open);
+    if (open) activeLenis?.stop();
+    else activeLenis?.start();
 
     if (open) {
       lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
